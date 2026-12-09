@@ -18,7 +18,6 @@
             overflow: hidden;
         }
 
-        /* Контейнер для рекламы */
         #ad-container {
             position: fixed;
             top: 0;
@@ -37,7 +36,6 @@
             max-width: 90%;
             max-height: 80%;
             border-radius: 8px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
         }
 
         #skip-btn {
@@ -49,16 +47,14 @@
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
-            transition: background 0.2s;
         }
 
         #skip-btn:hover {
             background-color: rgba(255, 255, 255, 0.3);
         }
 
-        /* Основной блок с кнопкой скачивания */
         #main-content {
-            display: none; /* Скрыто до конца/ошибки видео */
+            display: none;
             text-align: center;
         }
 
@@ -69,8 +65,10 @@
             font-weight: bold;
             color: #ffffff;
             background-color: #2ea043;
+            border: none;
             border-radius: 10px;
             text-decoration: none;
+            cursor: pointer;
             box-shadow: 0 4px 15px rgba(46, 160, 67, 0.4);
             transition: transform 0.15s, background-color 0.2s;
         }
@@ -89,14 +87,13 @@
 
     <!-- Блок рекламы -->
     <div id="ad-container">
-        <!-- muted и playsinline нужны, чтобы браузеры разрешили автозапуск видео -->
-        <video id="ad-video" src="1.mp4" autoplay muted playsinline></video>
+        <video id="ad-video" src="./1.mp4" autoplay muted playsinline></video>
         <button id="skip-btn" onclick="finishAd()">Пропустить рекламу</button>
     </div>
 
     <!-- Блок скачивания -->
     <div id="main-content">
-        <a href="Borya.jar" download="Borya.jar" class="download-btn">
+        <a id="download-link" href="./Borya.jar" download="Borya.jar" class="download-btn">
             Скачать на 1.21.1
         </a>
     </div>
@@ -106,19 +103,16 @@
         const adVideo = document.getElementById('ad-video');
         const mainContent = document.getElementById('main-content');
 
-        // Функция скрытия рекламы и показа кнопки
         function finishAd() {
             adVideo.pause();
             adContainer.style.display = 'none';
             mainContent.style.display = 'block';
         }
 
-        // 1. Если файл 1.mp4 не найден или поврежден — сразу показываем кнопку
         adVideo.addEventListener('error', finishAd);
-
-        // 2. Когда видео доиграет до конца — показываем кнопку
         adVideo.addEventListener('ended', finishAd);
     </script>
 
 </body>
 </html>
+
